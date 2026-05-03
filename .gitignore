@@ -1,0 +1,18 @@
+# Godot-specific ignores
+.godot/
+.tmp/
+export_presets.cfg
+build/
+*.pck
+*.exe
+
+# OS-specific ignores
+.DS_Store
+Thumbs.db
+
+# Mono-specific (if you use C#)
+.import/
+.mono/
+*.csproj
+*.sln
+*.obj

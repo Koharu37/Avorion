@@ -1,0 +1,190 @@
+[gd_scene load_steps=11 format=3 uid="uid://dinxxxxwd6tml"]
+
+[ext_resource type="Script" path="res://Ship.gd" id="1_ship"]
+[ext_resource type="Texture2D" uid="uid://cs5y7am3upjp8" path="res://space_bg.jpg" id="2_bg"]
+[ext_resource type="Script" path="res://ShipData.gd" id="3_data"]
+[ext_resource type="Script" path="res://ShipFlight.gd" id="4_flight"]
+[ext_resource type="Script" path="res://ShipBuilder.gd" id="5_builder"]
+[ext_resource type="Script" path="res://AsteroidManager.gd" id="6_asteroids"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1"]
+panorama = ExtResource("2_bg")
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("PanoramaSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 2
+ambient_light_color = Color(0.2, 0.2, 0.3, 1)
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_stars"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+light_energy = 1.5
+
+[node name="AsteroidManager" type="Node3D" parent="."]
+script = ExtResource("6_asteroids")
+
+[node name="Ship" type="CharacterBody3D" parent="."]
+script = ExtResource("1_ship")
+
+[node name="CameraPivot" type="Node3D" parent="Ship"]
+
+[node name="Camera3D" type="Camera3D" parent="Ship/CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 4, 10)
+current = true
+
+[node name="ShipData" type="Node" parent="Ship"]
+script = ExtResource("3_data")
+
+[node name="ShipFlight" type="Node" parent="Ship"]
+script = ExtResource("4_flight")
+
+[node name="ShipBuilder" type="Node" parent="Ship"]
+script = ExtResource("5_builder")
+
+[node name="Stars" type="CPUParticles3D" parent="."]
+amount = 2000
+lifetime = 100.0
+preprocess = 10.0
+mesh = SubResource("BoxMesh_stars")
+emission_shape = 3
+emission_box_extents = Vector3(200, 200, 200)
+gravity = Vector3(0, 0, 0)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 24
+text = "비행 모드
+('B'를 눌러 건설 시작)"
+
+[node name="PauseMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/PauseMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "일시정지"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "계속하기"
+
+[node name="SettingsButton" type="Button" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "설정"
+
+[node name="QuitButton" type="Button" parent="UI/PauseMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "종료하기"
+
+[node name="SettingsMenu" type="Control" parent="UI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/SettingsMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.1, 0.9)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/SettingsMenu"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="UI/SettingsMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "설정"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/SettingsMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="UI/SettingsMenu/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "언어"
+
+[node name="OptionButton" type="OptionButton" parent="UI/SettingsMenu/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+item_count = 1
+selected = 0
+popup/item_0/text = "한국어"
+popup/item_0/id = 0
+
+[node name="BackButton" type="Button" parent="UI/SettingsMenu/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "뒤로가기"
